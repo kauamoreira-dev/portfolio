@@ -1,6 +1,6 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Lock } from "lucide-react";
 import Image from "next/image";
-import { projectMeta, type Dictionary, type ProjectShot } from "@/content";
+import { clientSites, projectMeta, type Dictionary, type ProjectShot } from "@/content";
 import { GithubIcon } from "./brand-icons";
 import { Reveal } from "./Reveal";
 import { SectionHeader } from "./SectionHeader";
@@ -17,6 +17,7 @@ export function Projects({ index, t, newTab }: { index: number; t: ProjectsDict;
             <ProjectCase key={meta.id} meta={meta} item={t.items[meta.id]} t={t} number={i + 1} newTab={newTab} />
           ))}
         </div>
+        <ClientSites t={t} newTab={newTab} />
       </div>
     </section>
   );
@@ -44,7 +45,7 @@ function ProjectCase({
           </span>
           <div className="lg:col-span-7">
             <div className="flex items-center gap-4">
-              <Image src={meta.logo} alt="" width={44} height={44} className="rounded-sm" />
+              {meta.logo && <Image src={meta.logo} alt="" width={44} height={44} className="rounded-sm" />}
               <h3 id={`${meta.id}-title`} className="font-display text-3xl font-semibold tracking-[-0.03em] sm:text-5xl">
                 {item.name}
               </h3>
@@ -53,8 +54,8 @@ function ProjectCase({
           </div>
           <div className="flex flex-wrap items-start gap-3 lg:col-span-4 lg:justify-end">
             <span className="inline-flex items-center gap-2 border border-line px-3 py-2 font-mono text-[11px] uppercase tracking-[0.15em]">
-              <span className="h-1.5 w-1.5 rounded-full bg-ink" />
-              {t.live}
+              {meta.url ? <span className="h-1.5 w-1.5 rounded-full bg-ink" /> : <Lock size={12} strokeWidth={1.75} aria-hidden />}
+              {meta.url ? t.live : t.private}
             </span>
           </div>
         </div>
@@ -119,16 +120,18 @@ function ProjectCase({
           </div>
 
           <div className="mt-10 flex flex-wrap gap-3">
-            <a
-              href={meta.url}
-              target="_blank"
-              rel="noreferrer"
-              className="group inline-flex items-center gap-2 rounded-sm bg-ink px-5 py-3 text-sm font-medium text-paper transition active:scale-[0.98]"
-            >
-              {t.visit}
-              <ArrowUpRight size={15} strokeWidth={1.75} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              <span className="sr-only">{newTab}</span>
-            </a>
+            {meta.url && (
+              <a
+                href={meta.url}
+                target="_blank"
+                rel="noreferrer"
+                className="group inline-flex items-center gap-2 rounded-sm bg-ink px-5 py-3 text-sm font-medium text-paper transition active:scale-[0.98]"
+              >
+                {t.visit}
+                <ArrowUpRight size={15} strokeWidth={1.75} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <span className="sr-only">{newTab}</span>
+              </a>
+            )}
             {meta.repo && (
               <a
                 href={meta.repo}
@@ -157,9 +160,9 @@ function Gallery({ meta, alts, label }: { meta: (typeof projectMeta)[number]; al
   if (shots[0].device === "mobile") {
     return (
       <div className="group rounded-sm bg-off">
-        <a href={meta.url} target="_blank" rel="noreferrer" aria-label={`${meta.host} · ${label}`} className="block">
-          <BrowserBar host={meta.host} />
-        </a>
+        <MaybeLink href={meta.url} label={`${meta.host} · ${label}`} className="block">
+          <BrowserBar host={meta.host} external={!!meta.url} />
+        </MaybeLink>
         {/* Horizontal scroller on phones: focusable so keyboard users can scroll it */}
         <div
           tabIndex={0}
@@ -180,12 +183,12 @@ function Gallery({ meta, alts, label }: { meta: (typeof projectMeta)[number]; al
   const [main, ...rest] = shots;
   return (
     <div className="space-y-4 sm:space-y-6">
-      <a href={meta.url} target="_blank" rel="noreferrer" aria-label={`${meta.host} · ${label}`} className="group block bg-off p-3 sm:p-10">
+      <MaybeLink href={meta.url} label={`${meta.host} · ${label}`} className="group block bg-off p-3 sm:p-10">
         <Browser shot={main} host={meta.host} sizes="(max-width: 1024px) 95vw, 1200px" />
-      </a>
-      <div className="grid gap-4 sm:grid-cols-2 sm:gap-6">
+      </MaybeLink>
+      <div className={rest.length > 1 ? "grid gap-4 sm:grid-cols-2 sm:gap-6" : "bg-off p-3 sm:px-[18%] sm:py-10"}>
         {rest.map((s) => (
-          <div key={s.src} className="bg-off p-3 sm:p-6">
+          <div key={s.src} className={rest.length > 1 ? "bg-off p-3 sm:p-6" : ""}>
             <Browser shot={s} host={meta.host} sizes="(max-width: 640px) 95vw, 600px" />
           </div>
         ))}
@@ -194,11 +197,22 @@ function Gallery({ meta, alts, label }: { meta: (typeof projectMeta)[number]; al
   );
 }
 
-function BrowserBar({ host }: { host: string }) {
+function MaybeLink({ href, label, className, children }: { href?: string; label: string; className: string; children: React.ReactNode }) {
+  if (!href) return <div className={className}>{children}</div>;
+  return (
+    <a href={href} target="_blank" rel="noreferrer" aria-label={label} className={className}>
+      {children}
+    </a>
+  );
+}
+
+function BrowserBar({ host, external }: { host: string; external: boolean }) {
   return (
     <div className="flex items-center justify-between border-b border-line px-4 py-3 font-mono text-[11px] text-muted">
       <span>{host}</span>
-      <ArrowUpRight size={14} strokeWidth={1.75} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+      {external && (
+        <ArrowUpRight size={14} strokeWidth={1.75} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+      )}
     </div>
   );
 }
@@ -229,5 +243,60 @@ function Phone({ shot }: { shot: ProjectShot & { alt: string } }) {
     <figure className={`overflow-hidden rounded-[1.75rem] border-[5px] border-ink bg-ink ${shadow} transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1`}>
       <Image src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} sizes="(max-width: 640px) 62vw, 300px" className="h-auto w-full rounded-[1.4rem]" />
     </figure>
+  );
+}
+
+// Compact list of early client work, below the case studies
+function ClientSites({ t, newTab }: { t: ProjectsDict; newTab: string }) {
+  const c = t.clients;
+  return (
+    <div className="mt-28 sm:mt-40">
+      <Reveal>
+        <div className="grid gap-6 border-t border-ink pt-6 lg:grid-cols-12">
+          <h3 className="font-display text-3xl font-semibold tracking-[-0.03em] sm:text-4xl lg:col-span-7">{c.label}</h3>
+          <p className="max-w-md text-lg leading-relaxed text-muted lg:col-span-5 lg:justify-self-end">{c.intro}</p>
+        </div>
+      </Reveal>
+      <ul className="mt-12 grid gap-6 sm:grid-cols-2">
+        {clientSites.map((site, i) => {
+          const item = c.items[site.id];
+          return (
+            <li key={site.id}>
+              <Reveal delay={i * 90} className="h-full">
+                <a
+                  href={site.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group grid h-full grid-cols-[38%_1fr] items-center gap-6 bg-off p-5 sm:gap-8 sm:p-8"
+                >
+                  <figure className={`overflow-hidden rounded-[1.25rem] border-[4px] border-ink bg-ink ${shadow} transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1`}>
+                    <Image
+                      src={site.image.src}
+                      alt={item.imageAlt}
+                      width={site.image.width}
+                      height={site.image.height}
+                      sizes="(max-width: 640px) 35vw, 200px"
+                      className="h-auto w-full rounded-[1rem]"
+                    />
+                  </figure>
+                  <div className="min-w-0">
+                    <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-muted">{item.kind}</p>
+                    <h4 className="mt-3 font-display text-2xl font-semibold tracking-[-0.02em]">{item.name}</h4>
+                    <p className="mt-3 text-sm leading-relaxed text-muted">{item.text}</p>
+                    <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.15em]">{c.role}</p>
+                    <p className="mt-1 font-mono text-xs text-muted">{site.stack.join(" · ")}</p>
+                    <span className="link-line mt-5 inline-flex items-center gap-1.5 text-sm font-medium">
+                      {c.visit}
+                      <ArrowUpRight size={14} strokeWidth={1.75} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      <span className="sr-only">{newTab}</span>
+                    </span>
+                  </div>
+                </a>
+              </Reveal>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
   );
 }

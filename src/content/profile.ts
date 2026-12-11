@@ -22,10 +22,13 @@ export type SectionId = (typeof sectionIds)[number];
 
 export type ProjectShot = { src: string; width: number; height: number; device: "desktop" | "mobile" };
 
+export type ProjectId = "urbano" | "vagas" | "curriculo" | "nsd";
+
 type ProjectMeta = {
-  id: "vagas" | "curriculo";
-  logo: string;
-  url: string;
+  id: ProjectId;
+  logo?: string;
+  // Private projects (internal systems) have no public link
+  url?: string;
   host: string;
   repo?: string;
   // Real screenshots of the live products; alt texts live in the language files, in the same order
@@ -35,6 +38,16 @@ type ProjectMeta = {
 
 // Only technologies confirmed by the resume, the live sites or their deployments
 export const projectMeta: ProjectMeta[] = [
+  {
+    id: "urbano",
+    logo: "/logo-urbano-norte.png",
+    host: "Urbano Rotina",
+    gallery: [
+      { src: "/projects/urbano-pendencias.webp", width: 1917, height: 896, device: "desktop" },
+      { src: "/projects/urbano-login.webp", width: 1916, height: 900, device: "desktop" },
+    ],
+    stack: ["React", "Supabase"],
+  },
   {
     id: "vagas",
     logo: "/logo-vagas-tapajos.png",
@@ -60,7 +73,34 @@ export const projectMeta: ProjectMeta[] = [
     ],
     stack: ["React", "TypeScript", "Vite", "React Router", "Vercel"],
   },
+  {
+    id: "nsd",
+    url: "https://nao-seja-demitido.vercel.app/",
+    host: "nao-seja-demitido.vercel.app",
+    gallery: [
+      { src: "/projects/nsd-partida.webp", width: 1920, height: 1200, device: "desktop" },
+      { src: "/projects/nsd-inicio.webp", width: 1920, height: 1200, device: "desktop" },
+      { src: "/projects/nsd-profissoes.webp", width: 1920, height: 1200, device: "desktop" },
+    ],
+    stack: ["React", "Vite", "Framer Motion", "Web Audio API"],
+  },
 ];
+
+// Early work for people the author knows; shown compactly, with the owners' permission
+export const clientSites = [
+  {
+    id: "g2",
+    url: "https://bio-equipe-g2.vercel.app/",
+    image: { src: "/projects/g2.webp", width: 780, height: 1688 },
+    stack: ["HTML", "CSS", "JavaScript"],
+  },
+  {
+    id: "mp",
+    url: "https://bio-matheus-peixoto.vercel.app/",
+    image: { src: "/projects/matheus-peixoto.webp", width: 780, height: 1688 },
+    stack: ["HTML", "CSS", "JavaScript"],
+  },
+] as const;
 
 // LAB entries appear on the site only when this list is not empty.
 // Add a real experiment here (no mock demos) to publish the section.

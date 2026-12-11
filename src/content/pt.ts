@@ -33,8 +33,9 @@ const pt = {
   projects: {
     label: "Projetos",
     title: "Estudos de caso",
-    intro: "Produtos reais, construídos e publicados por mim. Cada um começa por um problema concreto.",
+    intro: "Produtos reais, construídos por mim, de um sistema interno para uma empresa a um jogo no navegador. Cada um começa por um problema concreto.",
     live: "No ar",
+    private: "Sistema interno · acesso restrito",
     visit: "Acessar projeto",
     code: "Ver código",
     labels: {
@@ -47,6 +48,34 @@ const pt = {
       features: "Funcionalidades",
     },
     items: {
+      urbano: {
+        name: "Urbano Rotina",
+        tagline: "Sistema interno de rotina operacional para a equipe da Urbano Norte, app de mobilidade urbana de Santarém.",
+        gallery: [
+          "Tela de Pendências do Urbano Rotina, com filtros por status e responsável e menu lateral com Início, Semana, Pendências, Histórico e Equipe",
+          "Tela de login do Urbano Rotina, com acesso exclusivo para funcionários da Urbano Norte",
+        ],
+        context:
+          "A Urbano Norte é um aplicativo de transporte e mobilidade urbana que conecta passageiros a motoristas parceiros em Santarém (PA) desde 2018.",
+        problem:
+          "Organizar as atividades operacionais da equipe e garantir que nada importante seja esquecido: um retorno a um passageiro, uma compra, um documento.",
+        solution:
+          "Um painel web de acesso restrito, com visão do dia e da semana, pendências com responsável e status, histórico e gestão da equipe.",
+        role: "Desenvolvido sozinho, de ponta a ponta, para uma empresa real.",
+        architecture: [
+          "Front-end em React, com Supabase para banco de dados e autenticação.",
+          "Sem cadastro público: as contas dos funcionários são criadas pelo administrador.",
+          "Níveis de acesso por perfil, como administrador e equipe.",
+          "Painel privado: o endereço não é divulgado, por segurança dos dados da empresa.",
+        ],
+        features: [
+          "Pendências com status: atrasadas, pendentes e concluídas",
+          "Filtro por responsável e arquivamento",
+          "Visões de Início, Semana e Histórico",
+          "Gestão da equipe",
+          "Login com recuperação de senha e opção de manter conectado",
+        ],
+      },
       vagas: {
         name: "Vagas Tapajós",
         tagline: "Plataforma de vagas de emprego para Santarém e a região do Tapajós.",
@@ -103,6 +132,53 @@ const pt = {
           "Exemplo pronto para começar",
           "Exportação em PDF",
         ],
+      },
+      nsd: {
+        name: "Não seja demitido!",
+        tagline: "Jogo de decisões no navegador: escolha uma profissão e tente sobreviver ao primeiro expediente.",
+        gallery: [
+          "Partida em andamento: cena ilustrada do escritório, indicadores de chefe, cliente, qualidade e energia, e três opções de decisão",
+          "Tela inicial do jogo Não seja demitido!, com os personagens ilustrados",
+          "Escolha de profissão: programador, garçom ou operador de caixa",
+        ],
+        context: "Criado pensando em virar conteúdo em vídeo, e aberto para qualquer pessoa jogar no navegador.",
+        problem: "Transformar situações reais do primeiro dia de trabalho em algo divertido e rápido de jogar, sem instalar nada.",
+        solution:
+          "Três profissões (programador, garçom e operador de caixa), dez decisões por expediente e quatro finais possíveis: promovido, sobreviveu, demitido ou esgotado.",
+        role: "Projeto autoral, feito sozinho: roteiro, ilustrações, design e código.",
+        architecture: [
+          "Aplicação em React com Vite, rodando inteira no navegador, sem back-end.",
+          "Animações com Framer Motion e efeitos sonoros com a Web Audio API.",
+          "Cada decisão altera quatro indicadores: confiança do chefe, satisfação do cliente, qualidade e energia.",
+          "O nome no crachá fica salvo só no aparelho do jogador.",
+        ],
+        features: [
+          "Três profissões com histórias próprias",
+          "Dez decisões por partida",
+          "Quatro indicadores que mudam a cada escolha",
+          "Quatro finais por profissão",
+          "Som e opção de pausar",
+        ],
+      },
+    },
+    clients: {
+      label: "Sites para negócios locais",
+      intro: "Meus primeiros trabalhos, feitos para conhecidos: páginas de apresentação com contato direto por WhatsApp e redes sociais.",
+      role: "Design e desenvolvimento",
+      visit: "Ver site",
+      items: {
+        g2: {
+          name: "Equipe G2",
+          kind: "Academia de Jiu-Jitsu e No-Gi · Santarém-PA",
+          text: "Treinos, diferenciais, agendamento de aula experimental pelo WhatsApp, Instagram e rota até a academia.",
+          imageAlt: "Página da Equipe G2 no celular",
+        },
+        mp: {
+          name: "Matheus Peixoto",
+          kind: "Estrategista de conteúdo",
+          text: "Página profissional com serviços e contato por WhatsApp, Instagram e TikTok.",
+          imageAlt: "Página de Matheus Peixoto no celular",
+        },
       },
     },
   },
@@ -198,7 +274,7 @@ const pt = {
     photoAlt: "Foto de Kauã Moreira",
     paragraphs: [
       "Sou estudante de Análise e Desenvolvimento de Sistemas na UNAMA, em Santarém, no Pará. Gosto de entender como os sistemas funcionam por dentro: dos dados e das regras de negócio até a interface que a pessoa usa.",
-      "Desenvolvi projetos reais para a minha região, como o Vagas Tapajós e o Currículo Tapajós, que estão no ar.",
+      "Desenvolvi projetos reais para a minha região: o Urbano Rotina, sistema interno para a equipe da Urbano Norte, o Vagas Tapajós e o Currículo Tapajós.",
       "Meu foco é evoluir em engenharia de software e usar inteligência artificial de forma responsável: como complemento ao conhecimento técnico, nunca como substituto.",
       "Busco oportunidades e projetos em que eu possa contribuir, aprender e construir soluções que resolvam problemas reais.",
     ],

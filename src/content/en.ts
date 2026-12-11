@@ -35,8 +35,9 @@ const en: Dictionary = {
   projects: {
     label: "Projects",
     title: "Case studies",
-    intro: "Real products, built and shipped by me. Each one starts from a concrete problem.",
+    intro: "Real products built by me, from an internal system for a company to a browser game. Each one starts from a concrete problem.",
     live: "Live",
+    private: "Internal system · restricted access",
     visit: "Open project",
     code: "View code",
     labels: {
@@ -49,6 +50,34 @@ const en: Dictionary = {
       features: "Features",
     },
     items: {
+      urbano: {
+        name: "Urbano Rotina",
+        tagline: "Internal operations system for the team at Urbano Norte, an urban mobility app in Santarém, Brazil.",
+        gallery: [
+          "Urbano Rotina Pending items screen, with status and owner filters and a sidebar with Home, Week, Pending, History and Team",
+          "Urbano Rotina login screen, restricted to Urbano Norte employees",
+        ],
+        context:
+          "Urbano Norte is a ride-hailing and urban mobility app connecting passengers to partner drivers in Santarém, Pará, since 2018.",
+        problem:
+          "Organize the team's day-to-day operations and make sure nothing important is forgotten: a follow-up with a passenger, a purchase, a document.",
+        solution:
+          "A restricted-access web dashboard with daily and weekly views, pending items with owner and status, history and team management.",
+        role: "Built by me alone, end to end, for a real company.",
+        architecture: [
+          "React front-end, with Supabase for database and authentication.",
+          "No public sign-up: employee accounts are created by the administrator.",
+          "Role-based access, such as administrator and team member.",
+          "Private dashboard: its address is not shared, to protect the company's data.",
+        ],
+        features: [
+          "Pending items by status: overdue, pending and done",
+          "Owner filter and archiving",
+          "Home, Week and History views",
+          "Team management",
+          "Login with password recovery and stay-signed-in option",
+        ],
+      },
       vagas: {
         name: "Vagas Tapajós",
         tagline: "A job board for Santarém and the Tapajós region.",
@@ -105,6 +134,53 @@ const en: Dictionary = {
           "Ready-made example to get started",
           "PDF export",
         ],
+      },
+      nsd: {
+        name: "Não seja demitido!",
+        tagline: "A browser decision game (\"Don't get fired!\"): pick a job and try to survive your first shift.",
+        gallery: [
+          "Game in progress: illustrated office scene, boss, client, quality and energy meters, and three choices",
+          "Home screen of the game Não seja demitido!, with the illustrated characters",
+          "Job selection: programmer, waiter or cashier",
+        ],
+        context: "Created with a video in mind, and open for anyone to play in the browser.",
+        problem: "Turn real first-day-at-work situations into something fun and quick to play, with nothing to install.",
+        solution:
+          "Three jobs (programmer, waiter and cashier), ten decisions per shift and four possible endings: promoted, survived, fired or burned out.",
+        role: "Personal project, made by me alone: script, illustrations, design and code.",
+        architecture: [
+          "React app built with Vite, running entirely in the browser with no back-end.",
+          "Animations with Framer Motion and sound effects with the Web Audio API.",
+          "Every decision changes four meters: boss trust, client satisfaction, quality and energy.",
+          "The badge name is saved only on the player's device.",
+        ],
+        features: [
+          "Three jobs with their own stories",
+          "Ten decisions per game",
+          "Four meters that change with every choice",
+          "Four endings per job",
+          "Sound and pause option",
+        ],
+      },
+    },
+    clients: {
+      label: "Websites for local businesses",
+      intro: "My first projects, made for people I know: landing pages with direct contact through WhatsApp and social media.",
+      role: "Design and development",
+      visit: "View site",
+      items: {
+        g2: {
+          name: "Equipe G2",
+          kind: "Jiu-Jitsu and No-Gi academy · Santarém, Brazil",
+          text: "Classes, highlights, trial class booking via WhatsApp, Instagram and directions to the academy.",
+          imageAlt: "Equipe G2 page on mobile",
+        },
+        mp: {
+          name: "Matheus Peixoto",
+          kind: "Content strategist",
+          text: "Professional page with services and contact via WhatsApp, Instagram and TikTok.",
+          imageAlt: "Matheus Peixoto page on mobile",
+        },
       },
     },
   },
@@ -199,7 +275,7 @@ const en: Dictionary = {
     photoAlt: "Photo of Kauã Moreira",
     paragraphs: [
       "I'm a Systems Analysis and Development student at UNAMA, in Santarém, Pará, Brazil. I like understanding how systems work inside: from data and business rules to the interface people use.",
-      "I built real projects for my region, such as Vagas Tapajós and Currículo Tapajós, both live.",
+      "I built real projects for my region: Urbano Rotina, an internal system for the Urbano Norte team, plus Vagas Tapajós and Currículo Tapajós.",
       "My focus is growing as a software engineer and using artificial intelligence responsibly: as a complement to technical knowledge, never a replacement.",
       "I'm looking for opportunities and projects where I can contribute, learn and build solutions to real problems.",
     ],
