@@ -82,7 +82,7 @@ export const projectMeta: ProjectMeta[] = [
       { src: "/projects/nsd-inicio.webp", width: 1920, height: 1200, device: "desktop" },
       { src: "/projects/nsd-profissoes.webp", width: 1920, height: 1200, device: "desktop" },
     ],
-    stack: ["React", "Vite", "Framer Motion", "Web Audio API"],
+    stack: ["React", "TypeScript", "Vite", "Motion", "Vitest", "Playwright", "GitHub Actions"],
   },
 ];
 
