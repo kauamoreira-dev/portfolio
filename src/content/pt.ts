@@ -10,6 +10,7 @@ const pt = {
     menuOpen: "Abrir menu",
     menuClose: "Fechar menu",
     langSwitch: "Read in English",
+    theme: "Alternar entre modo claro e escuro",
     newTab: "(abre em nova aba)",
   },
   nav: {

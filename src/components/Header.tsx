@@ -1,6 +1,6 @@
 "use client";
 
-import { Menu, X } from "lucide-react";
+import { Menu, Moon, Sun, X } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -51,6 +51,29 @@ export function Header({
     router.push(`${otherHref}#${current}`);
   }
 
+  function toggleTheme() {
+    const root = document.documentElement;
+    const next = root.dataset.theme === "dark" ? "light" : "dark";
+    root.dataset.theme = next;
+    try {
+      localStorage.setItem("theme", next);
+    } catch {}
+  }
+
+  // Icons swap via the dark: variant, so server and client render the same markup
+  const themeButton = (
+    <button
+      type="button"
+      onClick={toggleTheme}
+      aria-label={a11y.theme}
+      title={a11y.theme}
+      className="-m-2 p-2 text-muted transition-colors hover:text-ink"
+    >
+      <Moon size={17} strokeWidth={1.75} className="dark:hidden" aria-hidden />
+      <Sun size={17} strokeWidth={1.75} className="hidden dark:block" aria-hidden />
+    </button>
+  );
+
   const langLink = (
     <Link
       href={otherHref}
@@ -86,11 +109,15 @@ export function Header({
               </li>
             ))}
           </ul>
-          {langLink}
+          <div className="flex items-center gap-6">
+            {langLink}
+            {themeButton}
+          </div>
         </div>
 
         <div className="flex items-center gap-5 md:hidden">
           {langLink}
+          {themeButton}
           <button
             type="button"
             onClick={() => setOpen((o) => !o)}

@@ -1,13 +1,37 @@
 @import "tailwindcss";
 
+/* `dark:` follows the theme chosen on <html data-theme>, not only the OS setting */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Monochrome palette as variables so the whole site flips with data-theme.
+   Muted is #6B6B6B (not #777) to pass WCAG AA on white and off-white. */
+:root {
+  --ink: #111111;
+  --paper: #ffffff;
+  --off: #f2f2f0;
+  --muted: #6b6b6b;
+  --line: #dcdcd8;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --ink: #f2f2f0;
+  --paper: #111111;
+  --off: #1a1a1a;
+  --muted: #9a9a9a;
+  --line: #2e2e2e;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-off: var(--off);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+}
+
 @theme {
-  /* Monochrome palette. Muted is #6B6B6B (not #777) to pass WCAG AA on white and off-white. */
-  --color-ink: #111111;
-  --color-paper: #ffffff;
-  --color-off: #f2f2f0;
-  --color-muted: #6b6b6b;
-  --color-line: #dcdcd8;
-  --color-line-strong: #111111;
 
   --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;

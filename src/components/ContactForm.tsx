@@ -66,21 +66,21 @@ export function ContactForm({ t, lang }: { t: Dictionary["contact"]; lang: Lang 
 
   const field = (name: keyof ContactInput) =>
     `w-full border-0 border-b bg-transparent px-0 py-3 text-base outline-none transition-colors placeholder:text-muted/70 focus:ring-0 ${
-      fieldErrors[name] ? "border-red-700 focus:border-red-700" : "border-ink/30 focus:border-ink"
+      fieldErrors[name] ? "border-red-700 focus:border-red-700 dark:border-red-400 dark:focus:border-red-400" : "border-ink/30 focus:border-ink"
     }`;
 
   const errorText = (name: keyof ContactInput) =>
     fieldErrors[name] && (
-      <span id={`${name}-error`} className="mt-2 block text-sm text-red-700">
+      <span id={`${name}-error`} className="mt-2 block text-sm text-red-700 dark:text-red-400">
         {t.fieldErrors[fieldErrors[name]!]}
       </span>
     );
 
   const message = {
     success: { text: t.success.replace("{name}", sentName), cls: "text-ink" },
-    invalid: { text: t.errorInvalid, cls: "text-red-700" },
-    server: { text: t.errorServer, cls: "text-red-700" },
-    network: { text: t.errorNetwork, cls: "text-red-700" },
+    invalid: { text: t.errorInvalid, cls: "text-red-700 dark:text-red-400" },
+    server: { text: t.errorServer, cls: "text-red-700 dark:text-red-400" },
+    network: { text: t.errorNetwork, cls: "text-red-700 dark:text-red-400" },
   }[status as "success" | "invalid" | "server" | "network"];
 
   const label = "block font-mono text-[11px] uppercase tracking-[0.15em] text-muted";

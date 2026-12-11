@@ -12,6 +12,7 @@ const en: Dictionary = {
     menuOpen: "Open menu",
     menuClose: "Close menu",
     langSwitch: "Ler em português",
+    theme: "Toggle light and dark mode",
     newTab: "(opens in a new tab)",
   },
   nav: {

@@ -27,10 +27,19 @@ export function buildMetadata(lang: Lang): Metadata {
   };
 }
 
+// Runs before first paint: saved choice, else the OS preference. Avoids a flash of the wrong theme.
+const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t}catch(e){}})()`;
+
 // Shared <html> shell for the two root layouts (/ and /en)
 export function RootDocument({ lang, children }: { lang: Lang; children: React.ReactNode }) {
   return (
-    <html lang={htmlLang[lang]} className={`${fontVariables} antialiased`}>
+    // data-theme is set by themeScript before hydration, hence suppressHydrationWarning
+    <html lang={htmlLang[lang]} data-theme="light" className={`${fontVariables} antialiased`} suppressHydrationWarning>
+      {/* Inline <head> script is the App Router pattern from the "Preventing Flash" guide; the rule targets pages/ */}
+      {/* eslint-disable-next-line @next/next/no-head-element */}
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="min-h-dvh">{children}</body>
     </html>
   );

@@ -262,7 +262,7 @@ function Browser({ shot, host, sizes }: { shot: ProjectShot & { alt: string }; h
 
 function Phone({ shot }: { shot: ProjectShot & { alt: string } }) {
   return (
-    <figure className={`overflow-hidden rounded-[1.75rem] border-[5px] border-ink bg-ink ${shadow} transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1`}>
+    <figure className={`overflow-hidden rounded-[1.75rem] border-[5px] border-[#111] bg-[#111] ${shadow} transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1`}>
       <Image src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} sizes="(max-width: 640px) 62vw, 300px" className="h-auto w-full rounded-[1.4rem]" />
     </figure>
   );
@@ -291,7 +291,7 @@ function ClientSites({ t, newTab }: { t: ProjectsDict; newTab: string }) {
                   rel="noreferrer"
                   className="group grid h-full grid-cols-[38%_1fr] items-center gap-6 bg-off p-5 sm:gap-8 sm:p-8"
                 >
-                  <figure className={`overflow-hidden rounded-[1.25rem] border-[4px] border-ink bg-ink ${shadow} transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1`}>
+                  <figure className={`overflow-hidden rounded-[1.25rem] border-[4px] border-[#111] bg-[#111] ${shadow} transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1`}>
                     <Image
                       src={site.image.src}
                       alt={item.imageAlt}
