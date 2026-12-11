@@ -46,6 +46,9 @@ const pt = {
       stack: "Tecnologias",
       architecture: "Arquitetura e decisões técnicas",
       features: "Funcionalidades",
+      details: "Ver detalhes técnicos",
+      detailsHint: "Arquitetura, funcionalidades e mais telas",
+      screens: "Mais telas",
     },
     items: {
       urbano: {

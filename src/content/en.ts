@@ -48,6 +48,9 @@ const en: Dictionary = {
       stack: "Technologies",
       architecture: "Architecture and technical decisions",
       features: "Features",
+      details: "View technical details",
+      detailsHint: "Architecture, features and more screens",
+      screens: "More screens",
     },
     items: {
       urbano: {

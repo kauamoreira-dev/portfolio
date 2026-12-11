@@ -1,4 +1,4 @@
-import { ArrowUpRight, Lock } from "lucide-react";
+import { ArrowUpRight, Lock, Plus } from "lucide-react";
 import Image from "next/image";
 import { clientSites, projectMeta, type Dictionary, type ProjectShot } from "@/content";
 import { GithubIcon } from "./brand-icons";
@@ -66,7 +66,7 @@ function ProjectCase({
       </Reveal>
 
       <div className="mt-14 grid gap-x-10 gap-y-12 lg:grid-cols-12">
-        <Reveal className="lg:col-span-6">
+        <Reveal className="lg:col-span-7">
           <dl className="divide-y divide-line border-y border-line">
             {(
               [
@@ -84,42 +84,17 @@ function ProjectCase({
           </dl>
         </Reveal>
 
-        <Reveal delay={100} className="lg:col-span-6">
-          <h4 className="font-mono text-[11px] uppercase tracking-[0.15em] text-muted">{t.labels.architecture}</h4>
-          <ol className="mt-5 space-y-4">
-            {item.architecture.map((a, i) => (
-              <li key={a} className="grid grid-cols-[28px_1fr] leading-relaxed">
-                <span className="pt-0.5 font-mono text-xs text-muted">{String(i + 1).padStart(2, "0")}</span>
-                <span>{a}</span>
+        <Reveal delay={100} className="lg:col-span-4 lg:col-start-9">
+          <h4 className="font-mono text-[11px] uppercase tracking-[0.15em] text-muted">{t.labels.stack}</h4>
+          <ul className="mt-4 flex flex-wrap gap-2">
+            {meta.stack.map((s) => (
+              <li key={s} className="border border-line px-2.5 py-1 font-mono text-xs">
+                {s}
               </li>
             ))}
-          </ol>
+          </ul>
 
-          <div className="mt-10 grid gap-8 sm:grid-cols-2">
-            <div>
-              <h4 className="font-mono text-[11px] uppercase tracking-[0.15em] text-muted">{t.labels.features}</h4>
-              <ul className="mt-4 space-y-2 text-sm">
-                {item.features.map((f) => (
-                  <li key={f} className="flex gap-3">
-                    <span aria-hidden className="mt-2 h-px w-3 shrink-0 bg-ink" />
-                    {f}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <h4 className="font-mono text-[11px] uppercase tracking-[0.15em] text-muted">{t.labels.stack}</h4>
-              <ul className="mt-4 flex flex-wrap gap-2">
-                {meta.stack.map((s) => (
-                  <li key={s} className="border border-line px-2.5 py-1 font-mono text-xs">
-                    {s}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-
-          <div className="mt-10 flex flex-wrap gap-3">
+          <div className="mt-8 flex flex-wrap gap-3">
             {meta.url && (
               <a
                 href={meta.url}
@@ -147,13 +122,52 @@ function ProjectCase({
           </div>
         </Reveal>
       </div>
+
+      {/* Deep dive for technical readers; closed by default so skimmers reach the next project */}
+      <details className="group/details mt-10 border-y border-line">
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 [&::-webkit-details-marker]:hidden">
+          <span>
+            <span className="block font-display text-lg font-semibold tracking-[-0.01em]">{t.labels.details}</span>
+            <span className="mt-0.5 block text-sm text-muted">{t.labels.detailsHint}</span>
+          </span>
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center border border-ink transition-colors group-hover/details:bg-ink group-hover/details:text-paper">
+            <Plus size={18} strokeWidth={1.75} className="transition-transform duration-300 group-open/details:rotate-45" aria-hidden />
+          </span>
+        </summary>
+
+        <div className="grid gap-x-10 gap-y-10 pt-4 pb-12 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <h4 className="font-mono text-[11px] uppercase tracking-[0.15em] text-muted">{t.labels.architecture}</h4>
+            <ol className="mt-5 space-y-4">
+              {item.architecture.map((a, i) => (
+                <li key={a} className="grid grid-cols-[28px_1fr] leading-relaxed">
+                  <span className="pt-0.5 font-mono text-xs text-muted">{String(i + 1).padStart(2, "0")}</span>
+                  <span>{a}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div className="lg:col-span-4 lg:col-start-9">
+            <h4 className="font-mono text-[11px] uppercase tracking-[0.15em] text-muted">{t.labels.features}</h4>
+            <ul className="mt-5 space-y-2.5 text-[15px]">
+              {item.features.map((f) => (
+                <li key={f} className="flex gap-3">
+                  <span aria-hidden className="mt-2.5 h-px w-3 shrink-0 bg-ink" />
+                  {f}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <MoreScreens meta={meta} alts={item.gallery} title={t.labels.screens} />
+        </div>
+      </details>
     </article>
   );
 }
 
 const shadow = "shadow-[0_30px_60px_-30px_rgba(17,17,17,0.35)]";
 
-// Mobile products: phones side by side. Desktop products: one large browser frame plus two smaller ones.
+// Mobile products: phones side by side. Desktop products: the main screen in a browser frame (the rest live in the details).
 function Gallery({ meta, alts, label }: { meta: (typeof projectMeta)[number]; alts: string[]; label: string }) {
   const shots = meta.gallery.map((shot, i) => ({ ...shot, alt: alts[i] }));
 
@@ -180,15 +194,23 @@ function Gallery({ meta, alts, label }: { meta: (typeof projectMeta)[number]; al
     );
   }
 
-  const [main, ...rest] = shots;
   return (
-    <div className="space-y-4 sm:space-y-6">
-      <MaybeLink href={meta.url} label={`${meta.host} · ${label}`} className="group block bg-off p-3 sm:p-10">
-        <Browser shot={main} host={meta.host} sizes="(max-width: 1024px) 95vw, 1200px" />
-      </MaybeLink>
-      <div className={rest.length > 1 ? "grid gap-4 sm:grid-cols-2 sm:gap-6" : "bg-off p-3 sm:px-[18%] sm:py-10"}>
+    <MaybeLink href={meta.url} label={`${meta.host} · ${label}`} className="group block bg-off p-3 sm:p-10">
+      <Browser shot={shots[0]} host={meta.host} sizes="(max-width: 1024px) 95vw, 1200px" />
+    </MaybeLink>
+  );
+}
+
+// Secondary desktop screenshots, shown inside the technical details
+function MoreScreens({ meta, alts, title }: { meta: (typeof projectMeta)[number]; alts: string[]; title: string }) {
+  if (meta.gallery[0].device === "mobile" || meta.gallery.length < 2) return null;
+  const rest = meta.gallery.slice(1).map((shot, i) => ({ ...shot, alt: alts[i + 1] }));
+  return (
+    <div className="lg:col-span-12">
+      <h4 className="font-mono text-[11px] uppercase tracking-[0.15em] text-muted">{title}</h4>
+      <div className="mt-5 grid gap-4 sm:grid-cols-2 sm:gap-6">
         {rest.map((s) => (
-          <div key={s.src} className={rest.length > 1 ? "bg-off p-3 sm:p-6" : ""}>
+          <div key={s.src} className="bg-off p-3 sm:p-6">
             <Browser shot={s} host={meta.host} sizes="(max-width: 640px) 95vw, 600px" />
           </div>
         ))}
