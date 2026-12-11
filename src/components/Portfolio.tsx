@@ -21,7 +21,7 @@ export function Portfolio({ lang }: { lang: Lang }) {
     name: profile.fullName,
     alternateName: profile.name,
     url: new URL(localePath[lang], profile.siteUrl).toString(),
-    image: new URL("/kaua.jpg", profile.siteUrl).toString(),
+    image: new URL("/kaua-moreira.jpg", profile.siteUrl).toString(),
     email: `mailto:${profile.email}`,
     jobTitle: t.hero.role,
     address: { "@type": "PostalAddress", addressLocality: "Santarém", addressRegion: "PA", addressCountry: "BR" },

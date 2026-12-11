@@ -279,7 +279,7 @@ const en: Dictionary = {
   about: {
     label: "About",
     title: "A developer focused on turning problems into solutions that work",
-    photoAlt: "Photo of Kauã Moreira",
+    photoAlt: "Kauã Moreira at his laptop, with Vagas Tapajós on screen, during a classroom presentation",
     paragraphs: [
       "I'm a Systems Analysis and Development student at UNAMA, in Santarém, Pará, Brazil. I like understanding how systems work inside: from data and business rules to the interface people use.",
       "I built real projects for my region: Urbano Rotina, an internal system used by the Urbano Norte team, plus Vagas Tapajós and Currículo Tapajós.",

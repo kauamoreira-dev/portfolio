@@ -11,8 +11,8 @@ export function About({ index, t }: { index: number; t: Dictionary["about"] }) {
 
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
           <Reveal className="lg:col-span-4">
-            <div className="relative aspect-[4/5] w-full max-w-sm overflow-hidden rounded-sm bg-off">
-              <Image src="/kaua.jpg" alt={t.photoAlt} fill sizes="(max-width: 1024px) 90vw, 384px" className="object-cover" />
+            <div className="relative aspect-[9/10] w-full max-w-md overflow-hidden rounded-sm bg-off">
+              <Image src="/kaua-moreira.jpg" alt={t.photoAlt} fill sizes="(max-width: 1024px) 90vw, 448px" className="object-cover" />
             </div>
           </Reveal>
 

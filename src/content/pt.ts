@@ -278,7 +278,7 @@ const pt = {
   about: {
     label: "Sobre",
     title: "Desenvolvedor focado em transformar problemas em soluções que funcionam",
-    photoAlt: "Foto de Kauã Moreira",
+    photoAlt: "Kauã Moreira no notebook, com o Vagas Tapajós aberto na tela, durante uma apresentação em sala",
     paragraphs: [
       "Sou estudante de Análise e Desenvolvimento de Sistemas na UNAMA, em Santarém, no Pará. Gosto de entender como os sistemas funcionam por dentro: dos dados e das regras de negócio até a interface que a pessoa usa.",
       "Desenvolvi projetos reais para a minha região: o Urbano Rotina, sistema interno em uso pela equipe da Urbano Norte, o Vagas Tapajós e o Currículo Tapajós.",
