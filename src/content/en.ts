@@ -52,7 +52,11 @@ const en: Dictionary = {
       vagas: {
         name: "Vagas Tapajós",
         tagline: "A job board for Santarém and the Tapajós region.",
-        imageAlt: "Vagas Tapajós home screen, with sign-in options for candidates and companies",
+        gallery: [
+          "Vagas Tapajós home screen on mobile, with the I'm a candidate and I'm a company options",
+          "Candidate area: sign-in to see applications and browse opportunities",
+          "Company area: sign-in to post job openings",
+        ],
         context: "Santarém and the Tapajós region, in western Pará, Brazil.",
         problem:
           "Connect candidates and companies from the region in one place, making it simple for both job seekers and employers.",
@@ -65,12 +69,22 @@ const en: Dictionary = {
           "Two account types, candidate and company, with different flows and permissions.",
           "Responsive interface, designed for mobile use.",
         ],
-        features: ["Sign-up and login", "Candidate and company profiles", "Job posting", "Job applications"],
+        features: [
+          "Separate access areas for candidates and companies",
+          "Sign-up, login and password recovery",
+          "Job posting by companies",
+          "Applying to jobs and tracking applications",
+          "Published privacy policy",
+        ],
       },
       curriculo: {
         name: "Currículo Tapajós",
         tagline: "A free, sign-up-free resume builder that complements Vagas Tapajós.",
-        imageAlt: "Sample resume in the Classic template, with notes on each section",
+        gallery: [
+          "Currículo Tapajós editor: sections with progress on the left, form in the center and live resume preview on the right",
+          "Templates page: Classic, Modern and Essential side by side",
+          "Currículo Tapajós home page",
+        ],
         context: "A companion tool to Vagas Tapajós, for people putting together their first or next resume.",
         problem: "Build a clear, well-organized resume without creating an account or paying for tools.",
         solution:
@@ -80,9 +94,17 @@ const en: Dictionary = {
           "Single-page application in React and TypeScript, with Vite and React Router.",
           "No back-end: resumes are saved on the user's own device with localStorage.",
           "PDF generated through the browser's native print, with no extra PDF library.",
-          "The three layout templates share the same editor data.",
+          "Autosave on every change, with no account needed.",
+          "The three templates share the same data: switching templates loses nothing already filled in.",
         ],
-        features: ["Section-based editor", "Live preview", "Three layout templates", "PDF export", "No sign-up"],
+        features: [
+          "Editor with 11 sections and a progress indicator",
+          "Live preview with page estimate",
+          "Three templates with instant switching",
+          "Multiple resumes saved on the same device",
+          "Ready-made example to get started",
+          "PDF export",
+        ],
       },
     },
   },

@@ -1,6 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
-import { projectMeta, type Dictionary } from "@/content";
+import { projectMeta, type Dictionary, type ProjectShot } from "@/content";
 import { GithubIcon } from "./brand-icons";
 import { Reveal } from "./Reveal";
 import { SectionHeader } from "./SectionHeader";
@@ -14,7 +14,7 @@ export function Projects({ index, t, newTab }: { index: number; t: ProjectsDict;
         <SectionHeader index={index} label={t.label} title={t.title} intro={t.intro} />
         <div className="space-y-28 sm:space-y-40">
           {projectMeta.map((meta, i) => (
-            <ProjectCase key={meta.id} meta={meta} item={t.items[meta.id]} t={t} number={i + 1} newTab={newTab} featured={i === 0} />
+            <ProjectCase key={meta.id} meta={meta} item={t.items[meta.id]} t={t} number={i + 1} newTab={newTab} />
           ))}
         </div>
       </div>
@@ -28,17 +28,13 @@ function ProjectCase({
   t,
   number,
   newTab,
-  featured,
 }: {
   meta: (typeof projectMeta)[number];
   item: ProjectsDict["items"]["vagas"];
   t: ProjectsDict;
   number: number;
   newTab: string;
-  featured: boolean;
 }) {
-  const portrait = meta.image.height > meta.image.width;
-
   return (
     <article aria-labelledby={`${meta.id}-title`}>
       <Reveal>
@@ -64,31 +60,8 @@ function ProjectCase({
         </div>
       </Reveal>
 
-      <Reveal delay={80}>
-        <a
-          href={meta.url}
-          target="_blank"
-          rel="noreferrer"
-          aria-label={`${meta.host} · ${t.visit}: ${item.name} ${newTab}`}
-          className="group mt-10 block overflow-hidden rounded-sm bg-off"
-        >
-          <div className="flex items-center justify-between border-b border-line px-4 py-3 font-mono text-[11px] text-muted">
-            <span>{meta.host}</span>
-            <ArrowUpRight size={14} strokeWidth={1.75} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </div>
-          <div className={`flex items-center justify-center px-6 py-10 sm:px-16 ${featured ? "sm:py-20" : "sm:py-16"}`}>
-            <Image
-              src={meta.image.src}
-              alt={item.imageAlt}
-              width={meta.image.width}
-              height={meta.image.height}
-              sizes="(max-width: 768px) 90vw, 760px"
-              className={`h-auto w-full shadow-[0_30px_60px_-30px_rgba(17,17,17,0.35)] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.015] ${
-                portrait ? "max-w-[380px]" : "max-w-[760px]"
-              }`}
-            />
-          </div>
-        </a>
+      <Reveal delay={80} className="mt-10">
+        <Gallery meta={meta} alts={item.gallery} label={`${t.visit}: ${item.name} ${newTab}`} />
       </Reveal>
 
       <div className="mt-14 grid gap-x-10 gap-y-12 lg:grid-cols-12">
@@ -172,5 +145,89 @@ function ProjectCase({
         </Reveal>
       </div>
     </article>
+  );
+}
+
+const shadow = "shadow-[0_30px_60px_-30px_rgba(17,17,17,0.35)]";
+
+// Mobile products: phones side by side. Desktop products: one large browser frame plus two smaller ones.
+function Gallery({ meta, alts, label }: { meta: (typeof projectMeta)[number]; alts: string[]; label: string }) {
+  const shots = meta.gallery.map((shot, i) => ({ ...shot, alt: alts[i] }));
+
+  if (shots[0].device === "mobile") {
+    return (
+      <div className="group rounded-sm bg-off">
+        <a href={meta.url} target="_blank" rel="noreferrer" aria-label={`${meta.host} · ${label}`} className="block">
+          <BrowserBar host={meta.host} />
+        </a>
+        {/* Horizontal scroller on phones: focusable so keyboard users can scroll it */}
+        <div
+          tabIndex={0}
+          role="region"
+          aria-label={alts.join(" · ")}
+          className="flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 py-10 sm:grid sm:grid-cols-3 sm:gap-8 sm:overflow-visible sm:px-16 sm:py-16 lg:px-28"
+        >
+          {shots.map((s, i) => (
+            <div key={s.src} className={`w-[62%] shrink-0 snap-center sm:w-auto ${i === 1 ? "sm:translate-y-8" : ""}`}>
+              <Phone shot={s} />
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  const [main, ...rest] = shots;
+  return (
+    <div className="space-y-4 sm:space-y-6">
+      <a href={meta.url} target="_blank" rel="noreferrer" aria-label={`${meta.host} · ${label}`} className="group block bg-off p-3 sm:p-10">
+        <Browser shot={main} host={meta.host} sizes="(max-width: 1024px) 95vw, 1200px" />
+      </a>
+      <div className="grid gap-4 sm:grid-cols-2 sm:gap-6">
+        {rest.map((s) => (
+          <div key={s.src} className="bg-off p-3 sm:p-6">
+            <Browser shot={s} host={meta.host} sizes="(max-width: 640px) 95vw, 600px" />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function BrowserBar({ host }: { host: string }) {
+  return (
+    <div className="flex items-center justify-between border-b border-line px-4 py-3 font-mono text-[11px] text-muted">
+      <span>{host}</span>
+      <ArrowUpRight size={14} strokeWidth={1.75} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+    </div>
+  );
+}
+
+function Browser({ shot, host, sizes }: { shot: ProjectShot & { alt: string }; host: string; sizes: string }) {
+  return (
+    <figure className={`overflow-hidden rounded-[4px] border border-line bg-paper ${shadow}`}>
+      <div aria-hidden className="flex items-center gap-1.5 border-b border-line px-3 py-2">
+        <span className="h-2 w-2 rounded-full bg-line" />
+        <span className="h-2 w-2 rounded-full bg-line" />
+        <span className="h-2 w-2 rounded-full bg-line" />
+        <span className="ml-3 truncate font-mono text-[10px] text-muted">{host}</span>
+      </div>
+      <Image
+        src={shot.src}
+        alt={shot.alt}
+        width={shot.width}
+        height={shot.height}
+        sizes={sizes}
+        className="h-auto w-full transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.01]"
+      />
+    </figure>
+  );
+}
+
+function Phone({ shot }: { shot: ProjectShot & { alt: string } }) {
+  return (
+    <figure className={`overflow-hidden rounded-[1.75rem] border-[5px] border-ink bg-ink ${shadow} transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1`}>
+      <Image src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} sizes="(max-width: 640px) 62vw, 300px" className="h-auto w-full rounded-[1.4rem]" />
+    </figure>
   );
 }

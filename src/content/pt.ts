@@ -50,7 +50,11 @@ const pt = {
       vagas: {
         name: "Vagas Tapajós",
         tagline: "Plataforma de vagas de emprego para Santarém e a região do Tapajós.",
-        imageAlt: "Tela inicial do Vagas Tapajós, com opções de acesso para candidato e empresa",
+        gallery: [
+          "Tela inicial do Vagas Tapajós no celular, com as opções Sou candidato e Sou empresa",
+          "Área do Candidato: login para acessar candidaturas e buscar oportunidades",
+          "Área da Empresa: login para publicar vagas",
+        ],
         context: "Santarém e a região do Tapajós, no oeste do Pará.",
         problem:
           "Conectar candidatos e empresas da região em um só lugar, de forma simples para quem procura emprego e para quem contrata.",
@@ -63,12 +67,22 @@ const pt = {
           "Dois tipos de conta, candidato e empresa, com fluxos e permissões diferentes.",
           "Interface responsiva, pensada para uso no celular.",
         ],
-        features: ["Cadastro e login", "Perfis de candidato e de empresa", "Publicação de vagas", "Candidatura às vagas"],
+        features: [
+          "Áreas de acesso separadas para candidato e empresa",
+          "Cadastro, login e recuperação de senha",
+          "Publicação de vagas pelas empresas",
+          "Candidatura e acompanhamento das candidaturas",
+          "Política de privacidade publicada",
+        ],
       },
       curriculo: {
         name: "Currículo Tapajós",
         tagline: "Gerador de currículos gratuito e sem cadastro, complementar ao Vagas Tapajós.",
-        imageAlt: "Exemplo de currículo no modelo Clássico, com anotações sobre cada seção",
+        gallery: [
+          "Editor do Currículo Tapajós: seções com progresso à esquerda, formulário ao centro e prévia ao vivo do currículo à direita",
+          "Página de modelos: Clássico, Moderno e Essencial lado a lado",
+          "Página inicial do Currículo Tapajós",
+        ],
         context: "Ferramenta complementar ao Vagas Tapajós, para quem está montando o primeiro ou o próximo currículo.",
         problem: "Montar um currículo claro e bem organizado sem precisar criar conta nem pagar por ferramentas.",
         solution:
@@ -78,9 +92,17 @@ const pt = {
           "Aplicação de página única em React e TypeScript, com Vite e React Router.",
           "Sem back-end: os currículos ficam salvos no próprio aparelho, com localStorage.",
           "PDF gerado pela impressão nativa do navegador, sem biblioteca extra de PDF.",
-          "Os três modelos de layout compartilham os mesmos dados do editor.",
+          "Salvamento automático a cada alteração, sem precisar de conta.",
+          "Os três modelos compartilham os mesmos dados: trocar de modelo não perde nada do que foi preenchido.",
         ],
-        features: ["Editor por seções", "Prévia ao vivo", "Três modelos de layout", "Exportação em PDF", "Sem cadastro"],
+        features: [
+          "Editor com 11 seções e indicador de progresso",
+          "Prévia ao vivo com estimativa de páginas",
+          "Três modelos com troca instantânea",
+          "Vários currículos salvos no mesmo aparelho",
+          "Exemplo pronto para começar",
+          "Exportação em PDF",
+        ],
       },
     },
   },

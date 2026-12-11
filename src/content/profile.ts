@@ -20,13 +20,16 @@ export type Lang = "pt" | "en";
 export const sectionIds = ["projects", "engineering", "ai", "lab", "about", "contact"] as const;
 export type SectionId = (typeof sectionIds)[number];
 
+export type ProjectShot = { src: string; width: number; height: number; device: "desktop" | "mobile" };
+
 type ProjectMeta = {
   id: "vagas" | "curriculo";
   logo: string;
   url: string;
   host: string;
   repo?: string;
-  image: { src: string; width: number; height: number };
+  // Real screenshots of the live products; alt texts live in the language files, in the same order
+  gallery: ProjectShot[];
   stack: string[];
 };
 
@@ -37,7 +40,11 @@ export const projectMeta: ProjectMeta[] = [
     logo: "/logo-vagas-tapajos.png",
     url: "https://vagastapajos.com.br/",
     host: "vagastapajos.com.br",
-    image: { src: "/vagas-tapajos.png", width: 772, height: 806 },
+    gallery: [
+      { src: "/projects/vagas-inicio.webp", width: 780, height: 1688, device: "mobile" },
+      { src: "/projects/vagas-candidato.webp", width: 780, height: 1688, device: "mobile" },
+      { src: "/projects/vagas-empresa.webp", width: 780, height: 1688, device: "mobile" },
+    ],
     stack: ["React", "Vite", "Supabase"],
   },
   {
@@ -46,7 +53,11 @@ export const projectMeta: ProjectMeta[] = [
     url: "https://curriculo-tapajos.vercel.app/",
     host: "curriculo-tapajos.vercel.app",
     repo: "https://github.com/kauamoreira-dev/vagas-curriculo",
-    image: { src: "/curriculo-tapajos-preview.png", width: 820, height: 562 },
+    gallery: [
+      { src: "/projects/curriculo-editor.webp", width: 1920, height: 1200, device: "desktop" },
+      { src: "/projects/curriculo-modelos.webp", width: 1920, height: 1200, device: "desktop" },
+      { src: "/projects/curriculo-inicio.webp", width: 1920, height: 1200, device: "desktop" },
+    ],
     stack: ["React", "TypeScript", "Vite", "React Router", "Vercel"],
   },
 ];

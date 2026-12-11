@@ -2,6 +2,7 @@
 
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { Dictionary, Lang, SectionId } from "@/content";
 
@@ -19,6 +20,7 @@ export function Header({
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const otherHref = lang === "pt" ? "/en" : "/";
+  const router = useRouter();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -38,9 +40,21 @@ export function Header({
     };
   }, [open]);
 
+  // Keep the reader in the same section when switching language
+  function switchLanguage(e: React.MouseEvent<HTMLAnchorElement>) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    const current = [...sections]
+      .reverse()
+      .find((id) => (document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) <= 120);
+    if (!current) return;
+    e.preventDefault();
+    router.push(`${otherHref}#${current}`);
+  }
+
   const langLink = (
     <Link
       href={otherHref}
+      onClick={switchLanguage}
       hrefLang={lang === "pt" ? "en" : "pt-BR"}
       className="font-mono text-xs uppercase tracking-[0.15em] text-muted transition-colors hover:text-ink"
     >
