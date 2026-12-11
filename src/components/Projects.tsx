@@ -1,153 +1,176 @@
-"use client";
-
+import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
-import { profile } from "@/lib/content";
-import { useLanguage } from "./LanguageProvider";
-import { Reveal, SectionHeading } from "./Reveal";
-import { ArrowUpRightIcon, GithubIcon } from "./icons";
+import { projectMeta, type Dictionary } from "@/content";
+import { GithubIcon } from "./brand-icons";
+import { Reveal } from "./Reveal";
+import { SectionHeader } from "./SectionHeader";
 
-type ProjectMeta = {
-  logo: string;
-  url: string;
-  host: string;
-  image: { src: string; width: number; height: number };
-  tags: string[];
-  repo?: string;
-};
+type ProjectsDict = Dictionary["projects"];
 
-const meta: Record<string, ProjectMeta> = {
-  vagas: {
-    logo: "/logo-vagas-tapajos.png",
-    url: "https://vagastapajos.com.br/",
-    host: "vagastapajos.com.br",
-    image: { src: "/vagas-tapajos.png", width: 772, height: 806 },
-    tags: ["React", "TypeScript", "Vite", "Supabase", "Vercel"],
-  },
-  curriculo: {
-    logo: "/logo-curriculo-tapajos.png",
-    url: "https://curriculo-tapajos.vercel.app/",
-    host: "curriculo-tapajos.vercel.app",
-    image: { src: "/curriculo-tapajos-preview.png", width: 1230, height: 843 },
-    tags: ["React", "TypeScript", "Vite", "React Router", "Vercel"],
-    repo: "https://github.com/kauamoreira-dev/vagas-curriculo",
-  },
-};
-
-export function Projects() {
-  const { t } = useLanguage();
-  const p = t.projects;
-
+export function Projects({ index, t, newTab }: { index: number; t: ProjectsDict; newTab: string }) {
   return (
-    <section id="projects" className="scroll-mt-16 border-t border-line py-28">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <SectionHeading index={3} label={p.label} title={p.title} />
-
-        <div className="space-y-10">
-          {p.items.map((item, i) => {
-            const m = meta[item.id];
-            const flipped = i % 2 === 1;
-            return (
-              <Reveal key={item.id}>
-                <article className="overflow-hidden rounded-xl border border-line bg-white">
-                  <div className="flex items-center justify-between gap-4 border-b border-line bg-surface px-5 py-3">
-                    <div className="flex min-w-0 items-center gap-2">
-                      <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-line" />
-                      <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-line" />
-                      <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-line" />
-                      <span className="ml-3 flex min-w-0 items-center gap-2 rounded-md border border-line bg-white px-2.5 py-1">
-                        <Image src={m.logo} alt="" width={14} height={14} className="rounded-[3px]" />
-                        <span className="truncate font-mono text-xs text-muted">{m.host}</span>
-                      </span>
-                    </div>
-                    <span className="inline-flex shrink-0 items-center gap-1.5 font-mono text-xs text-emerald-700">
-                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                      {p.status}
-                    </span>
-                  </div>
-
-                  <div className={`grid lg:grid-cols-2 ${flipped ? "lg:[&>*:first-child]:order-2" : ""}`}>
-                    <a
-                      href={m.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className={`group relative flex items-center justify-center overflow-hidden border-b border-line bg-surface p-8 sm:p-12 lg:border-b-0 ${
-                        flipped ? "lg:border-l" : "lg:border-r"
-                      }`}
-                    >
-                      <div aria-hidden className="bg-grid absolute inset-0" />
-                      <Image
-                        src={m.image.src}
-                        alt={item.imageAlt}
-                        width={m.image.width}
-                        height={m.image.height}
-                        sizes="(max-width: 1024px) 90vw, 520px"
-                        className={`relative w-full rounded-lg border border-line shadow-xl transition-transform duration-500 group-hover:-translate-y-1 ${
-                          m.image.width > m.image.height ? "" : "max-w-[360px]"
-                        }`}
-                      />
-                    </a>
-
-                    <div className="flex flex-col p-7 sm:p-10">
-                      <div className="flex items-center gap-4">
-                        <Image
-                          src={m.logo}
-                          alt={`Logo ${item.name}`}
-                          width={56}
-                          height={56}
-                          className="rounded-xl shadow-md"
-                        />
-                        <div>
-                          <span className="font-mono text-xs text-subtle">{String(i + 1).padStart(2, "0")}</span>
-                          <h3 className="text-3xl font-bold tracking-tight text-ink">{item.name}</h3>
-                        </div>
-                      </div>
-                      <p className="mt-4 text-muted">{item.tagline}</p>
-
-                      <dl className="mt-8 space-y-6">
-                        {[...item.blocks, { k: p.role, v: item.roleValue }].map((b) => (
-                          <div key={b.k} className="grid gap-1 sm:grid-cols-[130px_1fr] sm:gap-6">
-                            <dt className="font-mono text-xs uppercase tracking-wider text-accent sm:pt-1">{b.k}</dt>
-                            <dd className="leading-relaxed text-ink/80">{b.v}</dd>
-                          </div>
-                        ))}
-                      </dl>
-
-                      <div className="mt-8 flex flex-wrap gap-2">
-                        {m.tags.map((tag) => (
-                          <span key={tag} className="rounded-md border border-line px-2.5 py-1 font-mono text-xs text-muted">
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-
-                      <div className="mt-auto flex flex-wrap gap-3 pt-10">
-                        <a
-                          href={m.url}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex items-center gap-2 rounded-md bg-ink px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-accent"
-                        >
-                          {p.visit}
-                          <ArrowUpRightIcon width={16} height={16} />
-                        </a>
-                        <a
-                          href={m.repo ?? profile.github}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex items-center gap-2 rounded-md border border-line px-5 py-2.5 text-sm font-semibold text-ink transition hover:border-ink"
-                        >
-                          <GithubIcon width={16} height={16} />
-                          {m.repo ? p.code : p.more}
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                </article>
-              </Reveal>
-            );
-          })}
+    <section id="projects" className="scroll-mt-16 px-4 py-24 sm:px-8 sm:py-36">
+      <div className="mx-auto max-w-7xl">
+        <SectionHeader index={index} label={t.label} title={t.title} intro={t.intro} />
+        <div className="space-y-28 sm:space-y-40">
+          {projectMeta.map((meta, i) => (
+            <ProjectCase key={meta.id} meta={meta} item={t.items[meta.id]} t={t} number={i + 1} newTab={newTab} featured={i === 0} />
+          ))}
         </div>
       </div>
     </section>
+  );
+}
+
+function ProjectCase({
+  meta,
+  item,
+  t,
+  number,
+  newTab,
+  featured,
+}: {
+  meta: (typeof projectMeta)[number];
+  item: ProjectsDict["items"]["vagas"];
+  t: ProjectsDict;
+  number: number;
+  newTab: string;
+  featured: boolean;
+}) {
+  const portrait = meta.image.height > meta.image.width;
+
+  return (
+    <article aria-labelledby={`${meta.id}-title`}>
+      <Reveal>
+        <div className="grid gap-6 border-t border-ink pt-6 lg:grid-cols-12">
+          <span className="font-mono text-xs tracking-[0.15em] text-muted lg:col-span-1">
+            {String(number).padStart(2, "0")}
+          </span>
+          <div className="lg:col-span-7">
+            <div className="flex items-center gap-4">
+              <Image src={meta.logo} alt="" width={44} height={44} className="rounded-sm" />
+              <h3 id={`${meta.id}-title`} className="font-display text-3xl font-semibold tracking-[-0.03em] sm:text-5xl">
+                {item.name}
+              </h3>
+            </div>
+            <p className="mt-4 max-w-xl text-lg text-muted">{item.tagline}</p>
+          </div>
+          <div className="flex flex-wrap items-start gap-3 lg:col-span-4 lg:justify-end">
+            <span className="inline-flex items-center gap-2 border border-line px-3 py-2 font-mono text-[11px] uppercase tracking-[0.15em]">
+              <span className="h-1.5 w-1.5 rounded-full bg-ink" />
+              {t.live}
+            </span>
+          </div>
+        </div>
+      </Reveal>
+
+      <Reveal delay={80}>
+        <a
+          href={meta.url}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={`${meta.host} · ${t.visit}: ${item.name} ${newTab}`}
+          className="group mt-10 block overflow-hidden rounded-sm bg-off"
+        >
+          <div className="flex items-center justify-between border-b border-line px-4 py-3 font-mono text-[11px] text-muted">
+            <span>{meta.host}</span>
+            <ArrowUpRight size={14} strokeWidth={1.75} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </div>
+          <div className={`flex items-center justify-center px-6 py-10 sm:px-16 ${featured ? "sm:py-20" : "sm:py-16"}`}>
+            <Image
+              src={meta.image.src}
+              alt={item.imageAlt}
+              width={meta.image.width}
+              height={meta.image.height}
+              sizes="(max-width: 768px) 90vw, 760px"
+              className={`h-auto w-full shadow-[0_30px_60px_-30px_rgba(17,17,17,0.35)] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.015] ${
+                portrait ? "max-w-[380px]" : "max-w-[760px]"
+              }`}
+            />
+          </div>
+        </a>
+      </Reveal>
+
+      <div className="mt-14 grid gap-x-10 gap-y-12 lg:grid-cols-12">
+        <Reveal className="lg:col-span-6">
+          <dl className="divide-y divide-line border-y border-line">
+            {(
+              [
+                [t.labels.context, item.context],
+                [t.labels.problem, item.problem],
+                [t.labels.solution, item.solution],
+                [t.labels.role, item.role],
+              ] as const
+            ).map(([k, v]) => (
+              <div key={k} className="grid gap-2 py-5 sm:grid-cols-[150px_1fr] sm:gap-6">
+                <dt className="font-mono text-[11px] uppercase tracking-[0.15em] text-muted sm:pt-1">{k}</dt>
+                <dd className="leading-relaxed">{v}</dd>
+              </div>
+            ))}
+          </dl>
+        </Reveal>
+
+        <Reveal delay={100} className="lg:col-span-6">
+          <h4 className="font-mono text-[11px] uppercase tracking-[0.15em] text-muted">{t.labels.architecture}</h4>
+          <ol className="mt-5 space-y-4">
+            {item.architecture.map((a, i) => (
+              <li key={a} className="grid grid-cols-[28px_1fr] leading-relaxed">
+                <span className="pt-0.5 font-mono text-xs text-muted">{String(i + 1).padStart(2, "0")}</span>
+                <span>{a}</span>
+              </li>
+            ))}
+          </ol>
+
+          <div className="mt-10 grid gap-8 sm:grid-cols-2">
+            <div>
+              <h4 className="font-mono text-[11px] uppercase tracking-[0.15em] text-muted">{t.labels.features}</h4>
+              <ul className="mt-4 space-y-2 text-sm">
+                {item.features.map((f) => (
+                  <li key={f} className="flex gap-3">
+                    <span aria-hidden className="mt-2 h-px w-3 shrink-0 bg-ink" />
+                    {f}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-mono text-[11px] uppercase tracking-[0.15em] text-muted">{t.labels.stack}</h4>
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {meta.stack.map((s) => (
+                  <li key={s} className="border border-line px-2.5 py-1 font-mono text-xs">
+                    {s}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div className="mt-10 flex flex-wrap gap-3">
+            <a
+              href={meta.url}
+              target="_blank"
+              rel="noreferrer"
+              className="group inline-flex items-center gap-2 rounded-sm bg-ink px-5 py-3 text-sm font-medium text-paper transition active:scale-[0.98]"
+            >
+              {t.visit}
+              <ArrowUpRight size={15} strokeWidth={1.75} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <span className="sr-only">{newTab}</span>
+            </a>
+            {meta.repo && (
+              <a
+                href={meta.repo}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-sm border border-ink px-5 py-3 text-sm font-medium transition hover:bg-ink hover:text-paper active:scale-[0.98]"
+              >
+                <GithubIcon width={15} height={15} />
+                {t.code}
+                <span className="sr-only">{newTab}</span>
+              </a>
+            )}
+          </div>
+        </Reveal>
+      </div>
+    </article>
   );
 }

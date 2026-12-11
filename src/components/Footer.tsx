@@ -1,35 +1,33 @@
-"use client";
+import { ArrowUp } from "lucide-react";
+import { profile, type Dictionary } from "@/content";
+import { GithubIcon, InstagramIcon, LinkedinIcon } from "./brand-icons";
 
-import { profile } from "@/lib/content";
-import { useLanguage } from "./LanguageProvider";
-import { GithubIcon, InstagramIcon, LinkedinIcon } from "./icons";
-
-export function Footer() {
-  const { t } = useLanguage();
+export function Footer({ t, newTab }: { t: Dictionary["footer"]; newTab: string }) {
+  const social = [
+    { href: profile.linkedin, label: "LinkedIn", icon: LinkedinIcon },
+    { href: profile.github, label: "GitHub", icon: GithubIcon },
+    { href: profile.instagram, label: "Instagram", icon: InstagramIcon },
+  ];
 
   return (
-    <footer className="border-t border-line py-10">
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-5 px-4 sm:flex-row sm:px-6">
-        <div className="text-center sm:text-left">
-          <p className="font-semibold text-ink">
-            © 2026 {profile.shortName}
-            <span className="text-accent">.</span>
-          </p>
-          <p className="mt-1 font-mono text-xs text-muted">{t.footer.built}</p>
+    <footer className="bg-off px-4 pb-10 sm:px-8">
+      <div className="mx-auto flex max-w-7xl flex-col gap-6 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <p className="font-display font-semibold">© 2026 {profile.name}</p>
+          <p className="mt-1 font-mono text-xs text-muted">{t.built}</p>
         </div>
-        <div className="flex items-center gap-5 text-muted">
-          <a href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub" className="hover:text-ink">
-            <GithubIcon width={18} height={18} />
-          </a>
-          <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="hover:text-ink">
-            <LinkedinIcon width={18} height={18} />
-          </a>
-          <a href={profile.instagram} target="_blank" rel="noreferrer" aria-label="Instagram" className="hover:text-ink">
-            <InstagramIcon width={18} height={18} />
-          </a>
-          <span className="h-4 w-px bg-line" />
-          <a href="#inicio" className="font-mono text-xs hover:text-ink">
-            {t.footer.top} ↑
+        <div className="flex items-center gap-6">
+          {social.map((s) => (
+            <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="text-muted transition-colors hover:text-ink">
+              <s.icon width={18} height={18} />
+              <span className="sr-only">
+                {s.label} {newTab}
+              </span>
+            </a>
+          ))}
+          <span aria-hidden className="h-4 w-px bg-line" />
+          <a href="#top" className="link-line inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.15em]">
+            {t.top} <ArrowUp size={13} strokeWidth={1.75} />
           </a>
         </div>
       </div>

@@ -1,205 +1,72 @@
-"use client";
+import { ArrowUpRight, Mail } from "lucide-react";
+import { profile, type Dictionary, type Lang } from "@/content";
+import { GithubIcon, InstagramIcon, LinkedinIcon, WhatsappIcon } from "./brand-icons";
+import { ContactForm } from "./ContactForm";
+import { Reveal } from "./Reveal";
 
-import { useState } from "react";
-import { LIMITS, readContact, validateContact, type ContactInput, type FieldErrors } from "@/lib/contact";
-import { profile } from "@/lib/content";
-import { useLanguage } from "./LanguageProvider";
-import { Reveal, SectionHeading } from "./Reveal";
-import { ArrowUpRightIcon, GithubIcon, InstagramIcon, LinkedinIcon, MailIcon, WhatsappIcon } from "./icons";
+const MailIcon = (props: React.SVGProps<SVGSVGElement>) => (
+  <Mail size={18} strokeWidth={1.75} aria-hidden className={props.className} />
+);
 
-type Status = "idle" | "sending" | "success" | "invalid" | "server" | "network";
-
-export function Contact() {
-  const { lang, t } = useLanguage();
-  const c = t.contact;
-  const [status, setStatus] = useState<Status>("idle");
-  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
-  const [sentName, setSentName] = useState("");
-
+export function Contact({ index, t, lang, newTab }: { index: number; t: Dictionary["contact"]; lang: Lang; newTab: string }) {
   const channels = [
-    {
-      label: "E-mail",
-      value: profile.email,
-      href: `mailto:${profile.email}?subject=${encodeURIComponent(c.emailSubject)}`,
-      icon: MailIcon,
-    },
-    {
-      label: "WhatsApp",
-      value: profile.phoneDisplay,
-      href: `${profile.whatsapp}?text=${encodeURIComponent(c.whatsappText)}`,
-      icon: WhatsappIcon,
-    },
-    { label: "LinkedIn", value: "/in/kauamoreira-dev", href: profile.linkedin, icon: LinkedinIcon },
-    { label: "Instagram", value: "@kauamoreira.dev", href: profile.instagram, icon: InstagramIcon },
-    { label: "GitHub", value: "kauamoreira-dev", href: profile.github, icon: GithubIcon },
+    { label: "E-mail", value: profile.email, href: `mailto:${profile.email}?subject=${encodeURIComponent(t.emailSubject)}`, icon: MailIcon, external: false },
+    { label: "LinkedIn", value: profile.linkedinHandle, href: profile.linkedin, icon: LinkedinIcon, external: true },
+    { label: "GitHub", value: profile.githubHandle, href: profile.github, icon: GithubIcon, external: true },
+    { label: "Instagram", value: profile.instagramHandle, href: profile.instagram, icon: InstagramIcon, external: true },
+    { label: "WhatsApp", value: profile.phoneDisplay, href: `${profile.whatsapp}?text=${encodeURIComponent(t.whatsappText)}`, icon: WhatsappIcon, external: true },
   ];
 
-  function clearFieldError(field: keyof ContactInput) {
-    if (!fieldErrors[field]) return;
-    setFieldErrors((prev) => {
-      const next = { ...prev };
-      delete next[field];
-      return next;
-    });
-    if (status === "invalid") setStatus("idle");
-  }
-
-  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const form = e.currentTarget;
-    const data = Object.fromEntries(new FormData(form));
-    const input = readContact(data);
-
-    const errors = validateContact(input);
-    setFieldErrors(errors);
-    if (Object.keys(errors).length > 0) {
-      setStatus("invalid");
-      form.querySelector<HTMLElement>(`[name="${Object.keys(errors)[0]}"]`)?.focus();
-      return;
-    }
-
-    setStatus("sending");
-    let res: Response;
-    try {
-      res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, lang }),
-      });
-    } catch {
-      setStatus("network");
-      return;
-    }
-
-    if (res.ok) {
-      setSentName(input.name.split(" ")[0]);
-      form.reset();
-      setStatus("success");
-      return;
-    }
-    const payload = await res.json().catch(() => ({}));
-    if (res.status === 400 && payload.fields) {
-      setFieldErrors(payload.fields);
-      setStatus("invalid");
-    } else {
-      setStatus("server");
-    }
-  }
-
-  const inputClass = (field: keyof ContactInput) =>
-    `w-full rounded-md border bg-white px-4 py-3 text-ink placeholder:text-muted/60 outline-none transition focus:ring-4 ${
-      fieldErrors[field]
-        ? "border-red-500 focus:border-red-500 focus:ring-red-500/10"
-        : "border-line focus:border-accent focus:ring-accent/10"
-    }`;
-
-  const errorText = (field: keyof ContactInput) =>
-    fieldErrors[field] && (
-      <span id={`${field}-error`} className="mt-1.5 block text-sm text-red-600">
-        {c.fieldErrors[fieldErrors[field]!]}
-      </span>
-    );
-
-  const statusMessage = {
-    success: { text: c.success.replace("{name}", sentName), className: "text-green-700" },
-    invalid: { text: c.errorInvalid, className: "text-red-600" },
-    server: { text: c.errorServer, className: "text-red-600" },
-    network: { text: c.errorNetwork, className: "text-red-600" },
-  }[status as "success" | "invalid" | "server" | "network"];
-
   return (
-    <section id="contact" className="scroll-mt-16 border-t border-line bg-surface py-28">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <SectionHeading index={6} label={c.label} title={c.title} />
+    <section id="contact" className="scroll-mt-16 bg-off px-4 pt-24 pb-16 sm:px-8 sm:pt-36">
+      <div className="mx-auto max-w-7xl">
+        <Reveal>
+          <div className="flex items-center gap-4 border-t border-ink pt-5 font-mono text-xs uppercase tracking-[0.18em]">
+            <span>{String(index).padStart(2, "0")}</span>
+            <span className="text-muted">{t.label}</span>
+          </div>
+          <h2 className="mt-12 font-display text-[clamp(2.75rem,9vw,8rem)] leading-[0.92] font-semibold tracking-[-0.045em]">
+            {t.title[0]}
+            <br />
+            <span className="text-muted">{t.title[1]}</span>
+          </h2>
+          <p className="mt-10 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">{t.text}</p>
+        </Reveal>
 
-        <div className="grid gap-10 md:grid-cols-[1fr_1.2fr]">
-          <Reveal>
-            <p className="text-lg leading-relaxed text-muted">{c.text}</p>
-            <ul className="mt-8 space-y-3">
-              {channels.map((ch) => (
-                <li key={ch.label}>
+        <div className="mt-20 grid gap-16 lg:grid-cols-12 lg:gap-10">
+          <Reveal className="min-w-0 lg:col-span-5">
+            <h3 className="border-b border-ink pb-3 font-mono text-[11px] uppercase tracking-[0.15em] text-muted">{t.channelsTitle}</h3>
+            <ul>
+              {channels.map((c) => (
+                <li key={c.label}>
                   <a
-                    href={ch.href}
-                    target={ch.href.startsWith("mailto:") ? undefined : "_blank"}
-                    rel="noreferrer"
-                    className="group flex items-center gap-4 rounded-lg border border-line bg-white p-4 transition hover:border-ink"
+                    href={c.href}
+                    {...(c.external ? { target: "_blank", rel: "noreferrer" } : {})}
+                    className="group flex items-center gap-4 border-b border-line py-4 transition-colors hover:border-ink"
                   >
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-line text-ink transition-colors group-hover:border-accent group-hover:text-accent">
-                      <ch.icon />
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block font-mono text-[11px] uppercase tracking-wider text-subtle">{ch.label}</span>
-                      <span className="block truncate font-medium text-ink">{ch.value}</span>
-                    </span>
-                    <ArrowUpRightIcon width={18} height={18} className="text-muted transition group-hover:text-accent" />
+                    <c.icon width={18} height={18} className="shrink-0" />
+                    <span className="w-20 shrink-0 font-mono sm:w-24 text-[11px] uppercase tracking-[0.15em] text-muted">{c.label}</span>
+                    <span className="min-w-0 flex-1 truncate">{c.value}</span>
+                    <ArrowUpRight
+                      size={16}
+                      strokeWidth={1.75}
+                      className="shrink-0 text-muted transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ink"
+                    />
+                    {c.external && <span className="sr-only">{newTab}</span>}
                   </a>
                 </li>
               ))}
             </ul>
+
+            <div className="mt-12 border border-ink p-6 sm:p-8">
+              <h3 className="font-display text-xl font-semibold tracking-[-0.01em]">{t.customTitle}</h3>
+              <p className="mt-3 leading-relaxed text-muted">{t.customText}</p>
+            </div>
           </Reveal>
 
-          <Reveal delay={100}>
-            <form onSubmit={onSubmit} noValidate className="rounded-xl border border-line bg-white p-6 shadow-sm sm:p-8">
-              {/* honeypot: hidden from people, filled by bots */}
-              <input type="text" name="company" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
-              <div className="grid gap-5 sm:grid-cols-2">
-                <label className="block">
-                  <span className="mb-1.5 block font-mono text-xs uppercase tracking-wider text-muted">{c.name}</span>
-                  <input
-                    name="name"
-                    required
-                    maxLength={LIMITS.name}
-                    placeholder={c.namePh}
-                    aria-invalid={!!fieldErrors.name}
-                    aria-describedby={fieldErrors.name ? "name-error" : undefined}
-                    onInput={() => clearFieldError("name")}
-                    className={inputClass("name")}
-                  />
-                  {errorText("name")}
-                </label>
-                <label className="block">
-                  <span className="mb-1.5 block font-mono text-xs uppercase tracking-wider text-muted">{c.email}</span>
-                  <input
-                    name="email"
-                    type="email"
-                    required
-                    maxLength={LIMITS.email}
-                    placeholder={c.emailPh}
-                    aria-invalid={!!fieldErrors.email}
-                    aria-describedby={fieldErrors.email ? "email-error" : undefined}
-                    onInput={() => clearFieldError("email")}
-                    className={inputClass("email")}
-                  />
-                  {errorText("email")}
-                </label>
-              </div>
-              <label className="mt-5 block">
-                <span className="mb-1.5 block font-mono text-xs uppercase tracking-wider text-muted">{c.message}</span>
-                <textarea
-                  name="message"
-                  required
-                  minLength={LIMITS.messageMin}
-                  maxLength={LIMITS.messageMax}
-                  rows={6}
-                  placeholder={c.messagePh}
-                  aria-invalid={!!fieldErrors.message}
-                  aria-describedby={fieldErrors.message ? "message-error" : undefined}
-                  onInput={() => clearFieldError("message")}
-                  className={`${inputClass("message")} resize-none`}
-                />
-                {errorText("message")}
-              </label>
-              <button
-                type="submit"
-                disabled={status === "sending"}
-                className="mt-6 w-full rounded-md bg-ink px-6 py-3.5 font-semibold text-white transition hover:bg-accent disabled:opacity-60"
-              >
-                {status === "sending" ? c.sending : c.send}
-              </button>
-              <p aria-live="polite" className="mt-4 min-h-6 text-center text-sm font-medium">
-                {statusMessage && <span className={statusMessage.className}>{statusMessage.text}</span>}
-              </p>
-            </form>
+          <Reveal delay={100} className="min-w-0 lg:col-span-6 lg:col-start-7">
+            <h3 className="mb-8 border-b border-ink pb-3 font-mono text-[11px] uppercase tracking-[0.15em] text-muted">{t.formTitle}</h3>
+            <ContactForm t={t} lang={lang} />
           </Reveal>
         </div>
       </div>

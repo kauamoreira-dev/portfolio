@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
+// Fades children in when they scroll into view. CSS handles prefers-reduced-motion.
 export function Reveal({
   children,
   delay = 0,
@@ -24,7 +25,7 @@ export function Reveal({
           observer.disconnect();
         }
       },
-      { threshold: 0.15 },
+      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -38,19 +39,5 @@ export function Reveal({
     >
       {children}
     </div>
-  );
-}
-
-export function SectionHeading({ index, label, title }: { index: number; label: string; title: string }) {
-  return (
-    <Reveal className="mb-14">
-      <div className="mb-5 flex items-center gap-4 font-mono text-xs uppercase tracking-[0.2em] text-muted">
-        <span className="text-accent">{String(index).padStart(2, "0")}</span>
-        <span>/</span>
-        <span>{label}</span>
-        <span className="h-px flex-1 bg-line" />
-      </div>
-      <h2 className="max-w-3xl text-3xl font-bold tracking-tight text-ink sm:text-[2.6rem] sm:leading-[1.1]">{title}</h2>
-    </Reveal>
   );
 }
