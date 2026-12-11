@@ -77,6 +77,7 @@ export const projectMeta: ProjectMeta[] = [
     id: "nsd",
     url: "https://nao-seja-demitido.vercel.app/",
     host: "nao-seja-demitido.vercel.app",
+    repo: "https://github.com/kauamoreira-dev/nao-seja-demitido",
     gallery: [
       { src: "/projects/nsd-partida.webp", width: 1920, height: 1200, device: "desktop" },
       { src: "/projects/nsd-inicio.webp", width: 1920, height: 1200, device: "desktop" },
