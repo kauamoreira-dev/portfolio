@@ -2,6 +2,7 @@ import { ArrowUpRight, Lock, Plus } from "lucide-react";
 import Image from "next/image";
 import { clientSites, projectMeta, type Dictionary, type ProjectShot } from "@/content";
 import { GithubIcon } from "./brand-icons";
+import { MaskReveal } from "./motion";
 import { Reveal } from "./Reveal";
 import { SectionHeader } from "./SectionHeader";
 
@@ -61,9 +62,9 @@ function ProjectCase({
         </div>
       </Reveal>
 
-      <Reveal delay={80} className="mt-10">
+      <MaskReveal className="mt-10">
         <Gallery meta={meta} alts={item.gallery} label={`${t.visit}: ${item.name} ${newTab}`} />
-      </Reveal>
+      </MaskReveal>
 
       <div className="mt-14 grid gap-x-10 gap-y-12 lg:grid-cols-12">
         <Reveal className="lg:col-span-7">

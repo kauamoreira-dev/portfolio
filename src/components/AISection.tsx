@@ -1,4 +1,5 @@
 import type { Dictionary } from "@/content";
+import { ScrollFillText } from "./motion";
 import { Reveal } from "./Reveal";
 import { SectionHeader } from "./SectionHeader";
 
@@ -10,11 +11,7 @@ export function AISection({ index, t }: { index: number; t: Dictionary["ai"] }) 
           index={index}
           label={t.label}
           inverted
-          title={
-            <>
-              {t.quote[0]} <span className="text-paper/55">{t.quote[1]}</span>
-            </>
-          }
+          title={<ScrollFillText segments={[{ text: t.quote[0] }, { text: t.quote[1] }]} />}
         />
 
         <div className="grid gap-14 lg:grid-cols-12">

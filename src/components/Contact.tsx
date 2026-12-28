@@ -2,6 +2,7 @@ import { ArrowUpRight, Mail } from "lucide-react";
 import { profile, type Dictionary, type Lang } from "@/content";
 import { GithubIcon, InstagramIcon, LinkedinIcon, WhatsappIcon } from "./brand-icons";
 import { ContactForm } from "./ContactForm";
+import { ScrambleText, WordReveal } from "./motion";
 import { Reveal } from "./Reveal";
 
 const MailIcon = (props: React.SVGProps<SVGSVGElement>) => (
@@ -23,12 +24,10 @@ export function Contact({ index, t, lang, newTab }: { index: number; t: Dictiona
         <Reveal>
           <div className="flex items-center gap-4 border-t border-ink pt-5 font-mono text-xs uppercase tracking-[0.18em]">
             <span>{String(index).padStart(2, "0")}</span>
-            <span className="text-muted">{t.label}</span>
+            <ScrambleText text={t.label} className="text-muted" />
           </div>
           <h2 className="mt-12 font-display text-[clamp(2.75rem,9vw,8rem)] leading-[0.92] font-semibold tracking-[-0.045em]">
-            {t.title[0]}
-            <br />
-            <span className="text-muted">{t.title[1]}</span>
+            <WordReveal segments={[{ text: t.title[0] }, { text: t.title[1], className: "text-muted", breakBefore: true }]} />
           </h2>
           <p className="mt-10 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">{t.text}</p>
         </Reveal>

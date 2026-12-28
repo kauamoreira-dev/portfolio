@@ -133,6 +133,41 @@ body {
   }
 }
 
+/* Word-by-word reveal (toggled by <WordReveal>) */
+.word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  /* room for descenders inside the mask */
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+.word > span {
+  display: inline-block;
+  transform: translateY(110%);
+  transition: transform 0.9s var(--ease-out-expo);
+  transition-delay: var(--d, 0ms);
+}
+.words-in .word > span {
+  transform: none;
+}
+
+/* Mask that opens downwards over project screenshots (toggled by <MaskReveal>) */
+.mask {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 1.2s var(--ease-out-expo);
+}
+.mask img {
+  transform: scale(1.06);
+  transition: transform 1.6s var(--ease-out-expo);
+}
+.mask-in {
+  clip-path: inset(0 0 0 0);
+}
+.mask-in img {
+  transform: none;
+}
+
 /* Scroll reveal (toggled by <Reveal>) */
 .reveal {
   opacity: 0;
@@ -158,6 +193,15 @@ body {
   .reveal {
     opacity: 1;
     transform: none;
+    transition: none;
+  }
+  .word > span,
+  .mask img {
+    transform: none;
+    transition: none;
+  }
+  .mask {
+    clip-path: none;
     transition: none;
   }
   .link-line {

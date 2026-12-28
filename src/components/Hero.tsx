@@ -1,5 +1,6 @@
 import { ArrowDown, ArrowRight, MapPin } from "lucide-react";
 import type { Dictionary, SectionId } from "@/content";
+import { ScrambleText } from "./motion";
 
 export function Hero({ t, nav, sections }: { t: Dictionary["hero"]; nav: Dictionary["nav"]; sections: SectionId[] }) {
   const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
@@ -63,7 +64,7 @@ export function Hero({ t, nav, sections }: { t: Dictionary["hero"]; nav: Diction
               {sections.map((s, i) => (
                 <li key={s}>
                   <a href={`#${s}`} className="link-line hover:text-ink">
-                    {String(i + 1).padStart(2, "0")} {nav[s]}
+                    <ScrambleText text={`${String(i + 1).padStart(2, "0")} ${nav[s]}`} />
                   </a>
                 </li>
               ))}
